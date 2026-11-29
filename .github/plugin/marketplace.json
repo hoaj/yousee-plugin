@@ -1,0 +1,16 @@
+{
+  "name": "yousee",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "Read your Mit YouSee subscription, bills and usage."
+  },
+  "plugins": [
+    {
+      "name": "yousee",
+      "source": "./",
+      "description": "Read your Mit YouSee subscription, bills and usage."
+    }
+  ]
+}
