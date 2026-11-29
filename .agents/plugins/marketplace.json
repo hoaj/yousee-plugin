@@ -1,0 +1,20 @@
+{
+  "name": "yousee",
+  "interface": {
+    "displayName": "yousee"
+  },
+  "plugins": [
+    {
+      "name": "yousee",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
