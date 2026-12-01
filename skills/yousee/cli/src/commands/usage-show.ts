@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineCommand } from "../runtime/command";
 import eCareListBillingAccountsFD from "../operations/eCareListBillingAccountsFD";
 import listFilteredDiscountUsageConsumption from "../operations/listFilteredDiscountUsageConsumption";
-import { toDate, toNumber } from "../lib/format";
+import { toDanishDate, toNumber } from "../lib/format";
 
 export default defineCommand({
   name: "usage show",
@@ -25,8 +25,8 @@ export default defineCommand({
         used: toNumber(r.totalDiscountedUsage),
         remaining: toNumber(r.remainingDiscountedUsage),
         limit: toNumber(r.mainThresholdAmount),
-        periodStart: toDate(r.startTime),
-        periodEnd: toDate(r.endTime),
+        periodStart: toDanishDate(r.startTime),
+        periodEnd: toDanishDate(r.endTime),
       }))
       .sort((a, b) => (b.periodStart ?? "").localeCompare(a.periodStart ?? "") || a.name.localeCompare(b.name));
     return { allowances };

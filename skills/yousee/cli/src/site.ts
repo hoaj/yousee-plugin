@@ -11,7 +11,7 @@ export default defineSite({
   plugin: "yousee",
   skill: "yousee",
   repo: "hoaj/yousee-plugin",
-  version: "0.2.1",
+  version: "0.2.2",
   generatedWith: "0.28.0",
   origin: "https://yousee.dk",
   graphqlPath: "/shop/api/graphql-server/graphql",

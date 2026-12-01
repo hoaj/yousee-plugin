@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineCommand } from "../runtime/command";
 import eCareListBillingAccountsFD from "../operations/eCareListBillingAccountsFD";
 import ListFilteredBills from "../operations/ListFilteredBills";
-import { toDKK, toDate, ymd } from "../lib/format";
+import { toDKK, toDanishDate, ymd } from "../lib/format";
 
 const PAGE = 100;
 
@@ -37,7 +37,7 @@ export default defineCommand({
         bills.push({
           invoiceNumber: b.invoiceNumber,
           account,
-          billDate: toDate(b.nominalBillTime),
+          billDate: toDanishDate(b.nominalBillTime),
           dueDate: ymd(b.paymentDueDate),
           totalDKK: Math.round((net + vat) * 100) / 100,
           vatDKK: vat,

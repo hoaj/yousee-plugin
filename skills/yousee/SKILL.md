@@ -2,7 +2,7 @@
 name: yousee
 description: Use when the user asks about their own Mit YouSee account (yousee.dk) - their subscriptions and monthly price, their bills and what is outstanding, their mobile data/talk/SMS usage this period, or the status and delivery of their orders. Read-only; signs in with MitID.
 ---
-<!-- version: 0.2.1 -->
+<!-- version: 0.2.2 -->
 
 # yousee
 
