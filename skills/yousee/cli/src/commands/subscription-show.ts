@@ -9,16 +9,20 @@ const priceOf = (p: Product, type: string): number | null => {
   const values = (p.productPrice ?? []).filter((x) => x.priceType === type).map((x) => toNumber(x.price?.valueIncludingTaxRounded));
   return values.some((v) => v !== null) ? values.reduce<number>((sum, v) => sum + (v ?? 0), 0) : null;
 };
+// A status not listed here counts as active, so an unknown one is shown rather than hidden.
+// COMPLETED is a one-time item that has been carried out (a number port).
+const INACTIVE = ["DISCONNECTED", "CANCELLED", "COMPLETED"];
+const isActive = (p: { status: string }) => !INACTIVE.includes(p.status);
 const nameOf = (p: Product) => p.productOffering?.name ?? p.name;
 
 export default defineCommand({
   name: "subscription show",
   summary: "Your subscriptions with add-ons and monthly price incl. VAT (active ones unless --all)",
-  args: z.object({ all: z.boolean().default(false).describe("include disconnected subscriptions and add-ons") }),
+  args: z.object({ all: z.boolean().default(false).describe("include disconnected, cancelled and completed subscriptions and add-ons") }),
   uses: [listFtpdProducts],
   run: async ({ all }, { call, session }) => {
     const products = (await call(listFtpdProducts, { customerId: session.ids.customerId!, exposeTotalPrice: true })).data.listFtpdProducts;
-    const shown = (p: Product) => all || p.status !== "DISCONNECTED";
+    const shown = (p: Product) => all || isActive(p);
     const subscriptions = products
       .filter((p) => p.parentProductId === null && shown(p))
       .map((root) => {
@@ -41,7 +45,7 @@ export default defineCommand({
     return {
       subscriptions,
       monthlyTotalDKK: subscriptions
-        .filter((s) => s.status !== "DISCONNECTED")
+        .filter(isActive)
         .reduce((sum, s) => sum + (s.monthlyDKK ?? 0), 0),
     };
   },

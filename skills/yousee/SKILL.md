@@ -2,7 +2,7 @@
 name: yousee
 description: Use when the user asks about their own Mit YouSee account (yousee.dk) - their subscriptions and monthly price, their bills and what is outstanding, their mobile data/talk/SMS usage this period, or the status and delivery of their orders. Read-only; signs in with MitID.
 ---
-<!-- version: 0.1.0 -->
+<!-- version: 0.1.1 -->
 
 # yousee
 
@@ -18,7 +18,7 @@ description: Use when the user asks about their own Mit YouSee account (yousee.d
 |---|---|---|
 | `yousee bill list` | `[--limit <n>]` how many bills to show (default 12) | Your bills across all billing accounts, newest first, with amount incl. VAT and what is still outstanding |
 | `yousee order list` | `[--limit <n>]` how many orders to show (default 10) | Your orders, newest first, with status, items and expected delivery |
-| `yousee subscription show` | `[--all]` include disconnected subscriptions and add-ons | Your subscriptions with add-ons and monthly price incl. VAT (active ones unless --all) |
+| `yousee subscription show` | `[--all]` include disconnected, cancelled and completed subscriptions and add-ons | Your subscriptions with add-ons and monthly price incl. VAT (active ones unless --all) |
 | `yousee usage show` | `[--history]` show every period, not only the current one | Mobile usage per allowance (data, talk, SMS) in the current period, or every period with --history |
 <!-- commands:end -->
 
