@@ -4,6 +4,8 @@ import eCareListBillingAccountsFD from "../operations/eCareListBillingAccountsFD
 import ListFilteredBills from "../operations/ListFilteredBills";
 import { toDKK, toDate, ymd } from "../lib/format";
 
+const PAGE = 100;
+
 export default defineCommand({
   name: "bill list",
   summary: "Your bills across all billing accounts, newest first, with amount incl. VAT and what is still outstanding",
@@ -15,9 +17,21 @@ export default defineCommand({
     let totalCount = 0;
     const bills = [];
     for (const account of accounts) {
-      const res = await call(ListFilteredBills, { accountId: account, offset: 0, limit });
-      totalCount += res.extensions?.listFilteredBills.totalCount ?? res.data.listFilteredBills.length;
-      for (const b of res.data.listFilteredBills) {
+      // The site answers oldest first, so the newest bills are only known once every page is read.
+      const page = async (offset: number) =>
+        (await call(ListFilteredBills, { accountId: account, offset, limit: PAGE })).data.listFilteredBills;
+      const rows = await page(0);
+      const repeat = rows.length - 1;
+      for (let offset = PAGE, more = rows.length >= PAGE; more; offset += PAGE) {
+        const next = await page(offset);
+        rows.push(...next);
+        more = next.length >= PAGE;
+      }
+      // At offset 0 the site also appends the newest bill, which the list holds already.
+      const newest = JSON.stringify(rows[repeat]);
+      if (rows.some((b, i) => i !== repeat && JSON.stringify(b) === newest)) rows.splice(repeat, 1);
+      totalCount += rows.length;
+      for (const b of rows) {
         const net = toDKK(b.netAmount) ?? 0;
         const vat = toDKK(b.taxAmount) ?? 0;
         bills.push({
