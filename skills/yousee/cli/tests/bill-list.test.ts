@@ -76,3 +76,8 @@ describe("bill list", () => {
       expect(numbers(out)).toEqual(bills(count).reverse().slice(0, 100).map((b) => b.invoiceNumber));
     });
 });
+
+test("billDate is the day in Denmark (#5)", async () => {
+  const out = await list({ a: [{ ...bill(0), nominalBillTime: "2025-12-31T23:00:00Z" }] });
+  expect(out.bills[0]).toMatchObject({ billDate: "2026-01-01" });
+});
