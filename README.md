@@ -70,7 +70,7 @@ To check whether the site changed or the problem is on your side, ask your agent
 
 ## Maintaining
 
-Changes are made with the site-cli-creator generator (`add-skill`, `add-task`, `fix`). Every change bumps the version (`bun run bump <patch|minor|major>`); merging it to `main` builds and publishes the release.
+Changes are made with the site-cli-creator generator (`add-skill`, `add-task`, `fix`). Every change to what is released bumps the version (`bun run bump <patch|minor|major>`); merging it to `main` builds and publishes the release.
 
 ### Daily drift check
 
