@@ -1,11 +1,11 @@
 {
   "name": "yousee-yousee-cli",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "bun build.ts",
-    "test": "bun test",
+    "test": "SITE_CLI_SKIP_BROWSER=1 bun test",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
