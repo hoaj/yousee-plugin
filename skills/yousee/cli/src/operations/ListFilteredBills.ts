@@ -1,6 +1,6 @@
 // From captures/bill-list/ListFilteredBills.shape.json. The frontend's @sort and @filter
-// literals were redacted in the Capture and are left out; the site returns newest first
-// without them. Amounts are integers scaled by 10^exponent.
+// literals were redacted in the Capture and are left out; without them the site returns oldest
+// first, and at offset 0 appends the newest bill once more. Amounts are integers scaled by 10^exponent.
 import { z } from "zod";
 import { defineOperation } from "../runtime/operation";
 
