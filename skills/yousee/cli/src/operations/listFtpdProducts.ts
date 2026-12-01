@@ -1,7 +1,7 @@
 // From captures/subscription-show/listFtpdProducts.shape.json. The frontend also asks for
 // addresses, barrings, characteristics and offering details; the CLI reads none of them.
 // Its @limit literal was redacted in the Capture, and its @filter is left out: without a
-// filter the call returns every product, active and disconnected.
+// filter the call returns every product, whatever its status.
 import { z } from "zod";
 import { defineOperation } from "../runtime/operation";
 
